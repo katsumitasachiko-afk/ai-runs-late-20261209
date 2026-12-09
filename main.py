@@ -1,8 +1,11 @@
+"""Read sentence.txt, validate one line of 1-140 chars, and write it to the output path."""
+
+import os
 from pathlib import Path
 
 
 SOURCE_PATH = Path(__file__).resolve().with_name("sentence.txt")
-OUTPUT_PATH = Path("/output/entry.txt")
+OUTPUT_PATH = Path(os.environ.get('MAKEFUN_OUTPUT_DIR', '/output/entry.txt'))
 
 
 def main() -> None:
